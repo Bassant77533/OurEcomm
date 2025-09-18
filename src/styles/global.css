@@ -1,0 +1,10 @@
+.Notfound{
+    text-align: center;
+    margin-top: 15%;
+}
+.Notfound h1{
+    font-size: 100px;
+}
+.Notfound p{
+    font-size: 50px;
+}
