@@ -9,6 +9,8 @@ const useProducts = () => {
   const {record,loading , error} = useAppSelector((state)=>state.product)
   const totalQuantity = useAppSelector((state)=> state.cart.items) 
   const likedlist = useAppSelector((state)=>state.wishlist.items)
+  const isAuthenticated = useAppSelector((state) => state.auth.accessToken)
+
   useEffect(() => {
     const promise = dispatch(actGetProducts(params.prefix as string));
 
@@ -17,7 +19,7 @@ const useProducts = () => {
       dispatch(productsCleanUp());
     };
   }, [dispatch, params]);
-  return {record,loading,error,totalQuantity,likedlist,params}
+  return {record,loading,error,totalQuantity,likedlist,params , isAuthenticated}
 }
 
 export default useProducts

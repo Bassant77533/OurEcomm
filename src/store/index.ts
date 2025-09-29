@@ -1,39 +1,65 @@
-import { configureStore } from '@reduxjs/toolkit'
-import category from "../store/categories/categoriesSlice"
+ import category from "../store/categories/categoriesSlice"
 import product  from '../store/products/productsSlice'
 import cart from "../store/cart/cartSlice"
-import { combineReducers } from 'redux'
-import { persistStore, persistReducer ,  FLUSH , REHYDRATE , PAUSE , PERSIST , PURGE , REGISTER } from 'redux-persist'
-import storage from 'redux-persist/es/storage'
-import wishlist from "../store/wishlist/wishlistSlice"
-
-const cartConfig = {
-  key: 'cart',
+ import wishlist from "../store/wishlist/wishlistSlice"
+import auth  from  "../store/auth/authSlice"
+import order from "../store/placeOrder/placeOrderSlice"
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import {
+  persistStore,
+  persistReducer,
+  FLUSH,
+  REHYDRATE,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+} from "redux-persist";
+import storage from "redux-persist/lib/storage";
+const rootPersistConfig = {
+  key: "root",
   storage,
-  whitelist: ['items']
-}
-const wishlistconfig = {
-  key: 'wishlist',
+  whitelist: ["cart", "auth"],
+};
+
+const authPersistConfig = {
+  key: "auth",
   storage,
-  whitelist: ['items']
-}
-const rootRducer  = combineReducers({
-    category , product ,  wishlist :persistReducer(wishlistconfig , wishlist) , cart   :persistReducer(cartConfig, cart )
-  })
+  whiteList: ["user", "accessToken"],
+};
 
+const cartPersistConfig = {
+  key: "cart",
+  storage,
+  whitelist: ["items"],
+};
 
-export const store = configureStore({
-  reducer  : rootRducer , 
-  middleware :(getDefaultMiddleware) =>
+const rootReducer = combineReducers({
+  auth: persistReducer(authPersistConfig, auth),
+  category,
+  product,
+  cart: persistReducer(cartPersistConfig, cart),
+  wishlist: wishlist,
+  order
+});
+
+const persistedReducer = persistReducer(rootPersistConfig, rootReducer);
+
+const store = configureStore({
+  reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
-      serializableCheck : {
-        ignoredActions : [FLUSH , REHYDRATE , PAUSE , PERSIST , PURGE , REGISTER ] , 
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }), 
+    }),
 });
 
 // Infer the `RootState` and `AppDispatch` types from the store itself
-export type RootState = ReturnType<typeof store.getState>
+export type RootState = ReturnType<typeof store.getState>;
 // Inferred type: {posts: PostsState, comments: CommentsState, users: UsersState}
-export type AppDispatch = typeof store.dispatch
-export const presistor  = persistStore(store)
+export type AppDispatch = typeof store.dispatch;
+
+const persistor = persistStore(store);
+
+export { store, persistor };

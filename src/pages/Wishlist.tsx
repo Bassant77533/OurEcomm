@@ -10,7 +10,7 @@ const Wishlist = () => {
     <>
         <Heading title={"wishList"}/>
         <Loading loading={loading} error={error} type="cart">
-            <GridList emptymessage="Your wishlist is empty" record={records} renderfn={(record)=><Product {...record}/>}/>
+            <GridList emptymessage="Your wishlist is empty" record={records} renderfn={(record)=><Product {...record} isAuthenticated={true}/>}/>
         </Loading>
     </>
     

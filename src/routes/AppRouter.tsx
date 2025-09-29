@@ -8,12 +8,15 @@ const MainLayout = lazy(()=> import('.././layouts/MainLayout/MainLayout'))
  const Products = lazy(() => import('../pages/Products'));
  const Login = lazy(() => import('../pages/Login'));
  const Register = lazy(() => import('../pages/Register'));
- const Error = lazy(() => import('../pages/Error'));
-
-
+ const Error = lazy(() => import('../pages/Error'));  
+ const Orders = lazy(()=> import("../pages/Orders"))
+ const Account = lazy(()=> import("../pages/Account"))
+ const ProfileLayout = lazy(()=>import ("../components/common/layout/ProfileLayout/ProfileLayout"))
 import Cart from '../pages/Cart';
 import Wishlist from '../pages/Wishlist';
 import PageSuspense from '../components/feedback/PageSuspense';
+import ProtectedRoute from '../Auth/ProtectedRoute';
+
 
  const router = createBrowserRouter([{
       element: <PageSuspense><MainLayout/></PageSuspense>,
@@ -29,12 +32,12 @@ import PageSuspense from '../components/feedback/PageSuspense';
           element:<PageSuspense><Cart/></PageSuspense>
         },{
           path : "wishlist" , 
-          element : <PageSuspense ><Wishlist/></PageSuspense>
+          element : <ProtectedRoute><PageSuspense ><Wishlist/></PageSuspense></ProtectedRoute>
         }
         ,
         {
-           path:"categories",
-           element:<PageSuspense ><Categories/></PageSuspense>
+          path:"categories",
+          element:<PageSuspense ><Categories/></PageSuspense>
         },{
           path:"about-us",
           element:<PageSuspense ><AboutUs/></PageSuspense>
@@ -64,6 +67,19 @@ import PageSuspense from '../components/feedback/PageSuspense';
             return true
              
           }
+        },{
+          element :  <ProtectedRoute><PageSuspense><ProfileLayout/> </PageSuspense></ProtectedRoute>, 
+          path : "/profile" ,
+          children : [
+            {
+              index : true , 
+              element  : <PageSuspense><Account/></PageSuspense>
+            } , {
+
+              path : "/profile/orders"  , 
+              element : <PageSuspense><Orders/></PageSuspense> 
+            }
+          ]
         }
     ]
 }])

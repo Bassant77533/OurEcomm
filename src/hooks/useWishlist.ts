@@ -8,7 +8,7 @@ const useWishlist = () => {
     const {loading , productFullInfo , error} = useAppSelector((state)=>state.wishlist)
     const  cartitems = useAppSelector((state)=> state.cart.items)
     useEffect(()=>{
-        const promise = dispatch(actGetWishlist())
+        const promise = dispatch(actGetWishlist("productFullInfo"))
         return ()=>{
           promise.abort();
            dispatch( cleanwishlist())

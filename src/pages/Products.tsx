@@ -5,12 +5,12 @@ import { GridList } from "../components/common/GridList/GridList";
 import { Heading } from "../components/common/Heading ";
 import useProducts from "../hooks/useProducts";
  const Products = () => {
-  const {record,loading,error,totalQuantity,likedlist,params} = useProducts()
+  const {record,loading,error,totalQuantity,likedlist,params , isAuthenticated} = useProducts()
   return (
     <Container>
       <Heading title={`${params.prefix}  Products`}/>
       <Loading loading={loading} error={error} type="products">
-        <GridList record={record}  emptymessage= { `  there are no ${params.prefix} products`}  renderfn={(el)=> <Product {...el } isLiked={likedlist.includes(el.id)}  quantity={totalQuantity[el.id] || 0 }/>}>
+        <GridList record={record}  emptymessage= { `  there are no ${params.prefix} products`}   renderfn={(el)=> <Product {...el } isLiked={likedlist.includes(el.id)}  quantity={totalQuantity[el.id] || 0 }  isAuthenticated={isAuthenticated ? true : false}/>}>
         </GridList>
       </Loading>
     </Container>

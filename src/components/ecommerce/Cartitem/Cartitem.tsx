@@ -2,12 +2,13 @@ import { Form, Button } from "react-bootstrap";
 import styles from "./styles.module.css";
 import type { IProductType } from "../../../store/types/productType";
 import { memo, type ChangeEvent } from "react";
+import ProductInfo from "../ProductInfo/ProductInfo";
 
-const { cartItem, product, productImg, productInfo, cartItemSelection } =
+const { cartItem, cartItemSelection } =
   styles;
 
 type cartItemProps = IProductType &{removeItemHandler : (id : number) => void } &  {changeQuantityHandler : (id:number , qunatity : number) =>  void} 
-const CartItem = memo(({ id  , title , img , price , quantity, max ,removeItemHandler ,changeQuantityHandler} :cartItemProps) => {
+const CartItem = memo(({  id  , title , img , price , quantity, max ,removeItemHandler ,changeQuantityHandler} :cartItemProps) => {
     const changeQuantity = (event : ChangeEvent<HTMLSelectElement>)=>{
         const quantity = +event.target.value ; 
         changeQuantityHandler( id , quantity )
@@ -21,16 +22,7 @@ const CartItem = memo(({ id  , title , img , price , quantity, max ,removeItemHa
     })
   return (
     <div className={cartItem}>
-      <div className={product}>
-        <div className={productImg}>
-          <img
-                src = {img}
-                alt={title}
-          />
-        </div>
-        <div className={productInfo}>
-          <h2>test</h2>
-          <h3>{price} EGP</h3>
+          <ProductInfo direction={"column"} img={img} price={price} title={title}>
           <Button
             onClick={()=>removeItemHandler(id)}
             variant="secondary"
@@ -39,8 +31,7 @@ const CartItem = memo(({ id  , title , img , price , quantity, max ,removeItemHa
           >
             Remove
           </Button>
-        </div>
-      </div>
+        </ProductInfo>
 
       <div className={cartItemSelection}>
         <span className="d-block mb-1">Quantity</span>

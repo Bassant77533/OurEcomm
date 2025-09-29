@@ -2,33 +2,44 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import type { IProductType } from "../../types/productType";
 import { isAxiosErrorHandler } from "../../../utils/isAxiosErrorHandler";
+import type { RootState } from "../..";
 
 
 type TResponse = IProductType[];
-
+type TDtype = "ProductId"  | "productFullInfo"
 const actGetWishlist = createAsyncThunk(
   "wishlist/actGetWishlist",
-  async (_, thunkAPI) => {
-    const { rejectWithValue, fulfillWithValue , signal} = thunkAPI;
-
+  async (TDtype : TDtype, thunkAPI) => {
+    const { rejectWithValue , signal , getState} = thunkAPI;
+    const {auth} = getState() as RootState ; 
+    
     try {
       const userWishlist = await axios.get<{ id : number }[]>(
-        "/wishlist?userId=1" , 
+        `/wishlist?userId=${auth.user?.id}`, 
         {signal}
       );
 
       if (!userWishlist.data.length) {
-        return fulfillWithValue([]);
+        return {data : [ ] , dataType : "productFullInfo"}
       }
 
-      const concatenatedItemsId = userWishlist.data
+
+      if(TDtype === "ProductId") {
+        const concatenatedItemsId = userWishlist.data.map((el) =>  el.id )
+        return {data : concatenatedItemsId , dataType : "productId"}
+      }else{
+        const concatenatedItemsId = userWishlist.data
         .map((el) => `id=${el.id}`)
         .join("&");
 
-      const response = await axios.get<TResponse>(
-        `/products?${concatenatedItemsId}`
-      );
-      return response.data;
+        const response = await axios.get<TResponse>(
+          `/products?${concatenatedItemsId}`
+        );
+        return{ data : response.data , dataType : "productFullInfo"};
+
+      }
+
+      
     } catch (error) {
       return rejectWithValue (isAxiosErrorHandler(error))
     }

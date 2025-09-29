@@ -1,7 +1,16 @@
+import { Button, Modal, Spinner } from "react-bootstrap";
 import type { IProductType } from "../../../store/types/productType";
+import { useAppDispatch } from "../../../store/hook";
+import { useState } from "react";
+import { actPlaceOrder } from "../../../store/placeOrder/act/actPlaceOrder";
+import { cleanCartAfterPlacingOrder } from "../../../store/cart/cartSlice";
 
-type CartSubTotalporps =  {products : IProductType []}
-const CartSubTotal = ({products} :CartSubTotalporps ) => {
+type CartSubTotalporps =  {products : IProductType [] ,isAuthenticated : string | null}
+const CartSubTotal = ({products , isAuthenticated} :CartSubTotalporps ) => {
+    const [showModal  , setShowModal ] = useState(false) ; 
+    const [loading  ,setLoading] = useState("idle") ;
+    const [error ,setError] = useState(null) ; 
+    const dispatch = useAppDispatch() ; 
     const totalPrice = 
         products.reduce((acc, el)=>
         {
@@ -13,12 +22,63 @@ const CartSubTotal = ({products} :CartSubTotalporps ) => {
         }
         }
         , 0  )
+    const handleClose = ()=>{
+      setShowModal(!showModal)
+      setError(null)
+    }
+    const handleSubmit = ()=>{
+      setLoading("pending");
+      dispatch(actPlaceOrder(totalPrice)).unwrap().then(()=>{
+        handleClose() 
+        setLoading("succeeded")
+        dispatch(cleanCartAfterPlacingOrder()) ; 
+      }).catch(
+       (error) =>{
+        setError(error) ; 
+       } 
+      ).finally(
+        ()=>{
+          setLoading("false")
+        }
+      )
+    }
   
   return (
+    <>
+    
+      <Modal show={showModal} onHide={handleClose}>
+        <Modal.Header closeButton>
+          <Modal.Title>Check Out</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>Are You Sure You Want To Place The Order !
+
+        <div> {totalPrice} EGP
+        </div>
+        {error && loading == "false" ? <p style={{color : "red"}}>{error}</p> : ""}
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleClose}>
+            Close
+          </Button>
+          <Button variant="primary" onClick={handleSubmit}>
+           {
+            loading === "pending" ? <Spinner size="sm" animation="border" >Loading ... </Spinner> : " Check Out"
+           } 
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
+      
     <div className="d-flex justify-content-between py-4">
       <div> Subtotal : </div>
-      <div> {totalPrice} EGP </div>
+      <div> {totalPrice} EGP
+      </div>
     </div>
+      {
+        isAuthenticated &&
+        <Button variant="info" style={{color : "white"}} onClick={handleClose}>Place Order</Button>
+      }
+      </>
   )
 }
 

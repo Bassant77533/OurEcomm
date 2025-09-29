@@ -4,6 +4,7 @@ import type { IProductType } from "../types/productType";
 import type { TLoading } from "../types/LoadingType";
 import actGetWishlist from "./act/actGetPorductDetails";
 import { isString } from "../types/guards";
+import { logOut } from "../auth/authSlice";
 
 
 interface initialStatetype {
@@ -25,7 +26,7 @@ const wishlistSlice = createSlice({
     reducers : {
         cleanwishlist : (state)=>{
             state.productFullInfo = [ ] 
-        }
+        } 
     },
     extraReducers: (builder) =>{
         builder.addCase(actLikeToggle.fulfilled , (state , action)=>{
@@ -51,7 +52,11 @@ const wishlistSlice = createSlice({
         });
         builder.addCase(actGetWishlist.fulfilled, (state, action) => {
         state.loading = "succeeded";
-        state.productFullInfo = action.payload;
+        if(action.payload.dataType === "productFullInfo"){
+            state.productFullInfo = action.payload.data as IProductType[];
+        }else{
+            state.items = action.payload.data as number[]
+        }
         });
         builder.addCase(actGetWishlist.rejected, (state, action) => {
         state.loading = "failed";
@@ -59,6 +64,12 @@ const wishlistSlice = createSlice({
             state.error = action.payload;
         }
         });
+
+        builder.addCase(logOut , state =>{
+             console.log("wishlist cleared on logout");
+            state.items = [] 
+            state.productFullInfo = [] 
+        }) ;
     }
 })
 

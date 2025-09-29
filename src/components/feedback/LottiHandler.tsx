@@ -3,13 +3,13 @@ import Lottie from "lottie-react"
 import empty from "../../assets/lottiFiles/empty.json"
 import error from "../../assets/lottiFiles/error.json"
 import loading from "../../assets/lottiFiles/loading.json"
- 
+import  success  from "../../assets/lottiFiles/success.json"
 
 const componenttypes = {
     error  , 
     empty , 
     loading , 
-    
+    success , 
 }
 type LottiHandlerProps = {
     type : keyof typeof componenttypes ; 

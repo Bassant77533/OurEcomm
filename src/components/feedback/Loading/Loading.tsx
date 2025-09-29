@@ -3,12 +3,13 @@ import CategorySkeleton from "./Skeleton/LoadingSkeleton/CategorySkeleton";
 import CartSkeleton from "./Skeleton/LoadingSkeleton/CartSkeleton";
 import ProductSkeleton from "./Skeleton/LoadingSkeleton/ProductSkeleton";
 import LottiHandler from "../LottiHandler";
-
+import TableSkeleton from "./Skeleton/LoadingSkeleton/TableSkeleton"
 
 const  skeletontype = {
     cart : CartSkeleton , 
     category : CategorySkeleton , 
-    products : ProductSkeleton  
+    products : ProductSkeleton , 
+    table : TableSkeleton ,   
 }
 
 type TLoadingProps = {

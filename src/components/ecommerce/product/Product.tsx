@@ -1,4 +1,4 @@
-import { Button, Spinner } from "react-bootstrap";
+import { Button, Modal, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
 import type { IProductType } from "../../../store/types/productType";
 import Liked from "../../../assets/svg/like.svg?react"
@@ -7,9 +7,10 @@ import { useAppDispatch } from "../../../store/hook";
 import { Addtocart } from "../../../store/cart/cartSlice";
 import { useEffect, useState } from "react";
 import { actLikeToggle } from "../../../store/wishlist/act/actLikeToggle";
-const Product = ( {title , price , img , id , max , quantity , isLiked} : IProductType ) => {
-  const { product, productImg, wishlistBtn } = styles;
-
+import ProductInfo from "../ProductInfo/ProductInfo";
+const Product = ( {title , price , img , id , max , quantity , isLiked ,isAuthenticated} : IProductType ) => {
+  const {  wishlistBtn } = styles;
+ const [showModal , setShowModal] = useState(false)
   const [disablebtn , setdisablebtn] = useState(false) ; 
   const dispatch = useAppDispatch() ; 
   const [loading , setloading] = useState(false) ; 
@@ -35,38 +36,49 @@ const Product = ( {title , price , img , id , max , quantity , isLiked} : IProdu
     
   } 
  const likeToggleHandler  = ()=>{
-  if(!loading){
+  if(isAuthenticated){
+      if(!loading){
     setloading(true)  ; 
   dispatch(actLikeToggle(id)).unwrap().then(()=>{
     setloading(false)  ; 
   }); 
   }
-
-  
+  }else{
+    setShowModal(true)
+  }
  }
  
   return (
-    <div className={product}>
+    <>
+      <Modal show={showModal} onHide={()=>setShowModal(false)}>
+        <Modal.Header closeButton>
+          <Modal.Title>Sorry</Modal.Title>
+        </Modal.Header>
+
+        <Modal.Body>
+          <p>You Must login first .</p>
+        </Modal.Body>
+
+        <Modal.Footer>
+          <Button variant="secondary">Close</Button>
+        </Modal.Footer>
+      </Modal>
+     <ProductInfo title={title} price={price} img={img}  direction="row">
       <div className={wishlistBtn} onClick={likeToggleHandler}>
+        
         {loading ? 
         ( <Spinner animation="border" size="sm" />)
         :(isLiked ?
         ( <LikedFill/>) : 
         (<Liked/>) ) }
       </div>
-      <div className={productImg}>
-        <img
-          src={img}
-          alt=""
-        />
-      </div>
-      <h2 title={title}>{title}</h2>
-      <h3>{price} EGP</h3>
+    
       <h3>{remainingQuantity ? `you have ${remainingQuantity} items left ` :   `You have reached the limit `}</h3>
-      <Button disabled = {disablebtn ||limit } onClick={()=> AddtocartHandler()} variant="info" style={{ color: "white" }}>
+      <Button disabled = {disablebtn ||limit } onClick={()=> AddtocartHandler()} variant="info" style={{ width :"100%" ,color: "white" }}>
         <>  {disablebtn ? <><Spinner animation="border" size="sm" /> loading...</> : "Add to cart" } </> 
       </Button>
-    </div>
+    </ProductInfo>
+    </>
   );
 };
 

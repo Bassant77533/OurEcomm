@@ -1,31 +1,16 @@
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { Heading } from '../components/common/Heading ';
-import { Col, Row } from 'react-bootstrap';
-import {useForm  } from "react-hook-form"
-import  type {SubmitHandler  } from "react-hook-form"
-import { signupschema , type RegisterInputs } from '../validation/signupSchema';
-import { zodResolver } from '@hookform/resolvers/zod'
+import { Col, Row, Spinner } from 'react-bootstrap';
 import FormInput from '../Form/Input/FormInput';
-import useCheckEmailAvailabilityStatus from '../hooks/useCheckEmailAvailabilityStatus';
-
+import {  Navigate } from 'react-router-dom';
+import { useRegister } from '../hooks/useRegister';
 
 const Register = () => {
-  const {register,handleSubmit , getFieldState , trigger ,  formState: { errors },} = useForm<RegisterInputs>({ mode : "onBlur", resolver: zodResolver(signupschema)})
-  const onSubmit: SubmitHandler<RegisterInputs> = (data) => console.log(data)
-  const {enteredEmail ,resetCheckEmailAvailability, emailAvailabilityStatus , checkEmailAvailability} = useCheckEmailAvailabilityStatus()  ; 
-  const emailOnBlurHandler = async(e : React.FocusEvent<HTMLInputElement>)=>{
-    await  trigger("email")
-    const value = e.target.value ; 
-    const {isDirty , invalid} =  getFieldState("email") ;  
-    if(isDirty && !invalid && enteredEmail !== value) {
-        checkEmailAvailability(value); 
-        console.log(e);
-    } 
-    if( isDirty && invalid && enteredEmail ){
-      resetCheckEmailAvailability() ; 
+    const {loading , error , accessToken , emailAvailabilityStatus , emailOnBlurHandler , register, handleSubmit , onSubmit , errors} = useRegister() ; 
+   if(accessToken){
+      return <Navigate to={"/"}/>
     }
-  }
   return (
       <>
       <Heading title='Registeration Form'/>
@@ -37,7 +22,7 @@ const Register = () => {
                   <FormInput register={register}
                   onBlur = {emailOnBlurHandler}  
                   label='email' error={
-                     errors.email?.message ?errors.email?.message
+                    errors.email?.message ?errors.email?.message
                       : emailAvailabilityStatus === "notavailable" ? 
                       "email is already on use" 
                       : emailAvailabilityStatus === "failed" ? 
@@ -50,9 +35,10 @@ const Register = () => {
                   />
                   <FormInput register={register}  label='password' error={errors.password?.message as string} name= "password" type='password'  />
                   <FormInput register={register}  label='confirm passwrod' error={errors.confirmpassword?.message as string} name= "confirmpassword"  type='password'/>
-                  <Button className='text-white' variant="info" type="submit" disabled={emailAvailabilityStatus === "checking" ? true : false}>
-                    Submit
+                  <Button className='text-white' variant="info" type="submit" disabled={emailAvailabilityStatus === "checking" || loading == "pending" ? true : false }>
+                    {loading === "pending" ? <><Spinner animation='border' size='sm'></Spinner> loading...</> : "submit" }
                   </Button>
+                  {error && <p style={{marginTop : "5px" , color : "red"}}>{error}</p>}
         </Form>
         </Col>
       </Row>

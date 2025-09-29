@@ -40,6 +40,10 @@ const cartSlice = createSlice({
         },
         cleanCartProductsFullInfo : (state)=>{
             state.productFullInfo = [] 
+        },
+        cleanCartAfterPlacingOrder : (state)=>{
+            state.productFullInfo = [] 
+            state.items = []
         }
     },
     extraReducers :(builder)=>{
@@ -67,5 +71,5 @@ const cartSlice = createSlice({
 
 
 export {cartItemsQuantity}
-export const {Addtocart,changeQuantity , removeItem , cleanCartProductsFullInfo}= cartSlice.actions
+export const {cleanCartAfterPlacingOrder,Addtocart,changeQuantity , removeItem , cleanCartProductsFullInfo}= cartSlice.actions
 export default cartSlice.reducer ; 
