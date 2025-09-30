@@ -1,24 +1,22 @@
 import type { ICategoryType } from "../../../store/types/categoryType";
 import styles from "./styles.module.css";
-const { category, categoryImg, categoryTitle } = styles;
+const { categorycard, categoryimage, categorytitle, overlay } = styles;
 
 import { Link } from "react-router-dom";
 
-const Category = ( {title , img , prefix} :ICategoryType) => {
+const Category = ({ title, img, prefix }: ICategoryType) => {
   return (
-   <Link to={`products/${prefix}`}>
-    <div className={category}>
-      <div className={categoryImg}>
+    <Link to={`products/${prefix}`} className="text-decoration-none">
+      <div className={categorycard}>
         <img
+          className={categoryimage}
           src={img}
-          alt=""
+          alt={title}
         />
+        <div className={overlay}></div>
+        <h4 className={categorytitle}>{title}</h4>
       </div>
-      <h4 className={categoryTitle}>
-        {title}
-      </h4>
-    </div>
-   </Link>
+    </Link>
   );
 };
 

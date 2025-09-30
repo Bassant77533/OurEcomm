@@ -9,8 +9,8 @@ const ProductSkeleton = () => {
       <Col xs={3} key={idx} className="d-flex justify-content-center mb-5 mt-2">
         <ContentLoader
           speed={2}
-          width={190}
-          height={300}
+          width={300}
+          height={400}
           viewBox="0 0 190 300"
           backgroundColor="#f0f0f0"
           foregroundColor="#ffffff"

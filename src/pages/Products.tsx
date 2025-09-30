@@ -7,13 +7,16 @@ import useProducts from "../hooks/useProducts";
  const Products = () => {
   const {record,loading,error,totalQuantity,likedlist,params , isAuthenticated} = useProducts()
   return (
-    <Container>
-      <Heading title={`${params.prefix}  Products`}/>
+    <>
+    <Heading title={`${params.prefix}  Products`}/>
+    <Container className="my-5 py-5">
+      
       <Loading loading={loading} error={error} type="products">
         <GridList record={record}  emptymessage= { `  there are no ${params.prefix} products`}   renderfn={(el)=> <Product {...el } isLiked={likedlist.includes(el.id)}  quantity={totalQuantity[el.id] || 0 }  isAuthenticated={isAuthenticated ? true : false}/>}>
         </GridList>
       </Loading>
     </Container>
+  </>
   )
 }
 export default Products

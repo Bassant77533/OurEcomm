@@ -1,0 +1,157 @@
+{
+  "users": [
+    {
+      "email": "bassant.ansary@gmail.com",
+      "password": "$2a$10$0r.Rmo.5e9I7JBpspff3bOp4HYTt3FtAsfv3DvDmRbCDLdA/HR4xu",
+      "firstname": "Bassant",
+      "lastname": "Yasser",
+      "id": 1
+    },
+    {
+      "email": "bassant.ansary77@gmail.com",
+      "password": "$2a$10$2WjyxQgdLc240ch2YUOOz..37sfTYzt5gJdc017lwsg0Z97uTxk0m",
+      "firstname": "bassant",
+      "lastname": "yasser",
+      "id": 2
+    },
+    {
+      "email": "bassant.ansary55@gmail.com",
+      "password": "$2a$10$XXPbkRlvOvkaoRA9Pk97reAiAqS5rCSGsFMkWfycZ.Kvn/M4dMLGa",
+      "firstname": "bassant",
+      "lastname": "yasser",
+      "id": 3
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "title": "men",
+      "prefix": "men",
+      "color": "black",
+      "img": "https://cdn-eu.dynamicyield.com/api/9876644/images/cfb357649428__hp-w12-22032022-h_m-men.jpg"
+    },
+    {
+      "id": 2,
+      "title": "women",
+      "prefix": "women",
+      "color": "white",
+      "img": "https://cdn-eu.dynamicyield.com/api/9876644/images/30d354267a09b__hp-w12-22032022-h_m-women_dresses.jpg"
+    },
+    {
+      "id": 3,
+      "title": "kids",
+      "prefix": "kids",
+      "color": "white",
+      "img": "https://cdn-eu.dynamicyield.com/api/9876644/images/37d243d334c63__hp-w12-22032022-h_m-kids1.jpg"
+    },
+    {
+      "id": 4,
+      "title": "baby",
+      "prefix": "baby",
+      "color": "black",
+      "img": "https://i.pinimg.com/1200x/d9/e3/72/d9e372d13870bc430b48d44be5d331ef.jpg"
+    },
+    {
+      "id": 5,
+      "title": "sport",
+      "prefix": "sport",
+      "color": "white",
+      "img": "https://i.pinimg.com/1200x/68/50/9d/68509db0122706883845d2d6134f3d51.jpg"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "title": "Jersey top",
+      "price": "249.00",
+      "cat_prefix": "men",
+      "img": "https://i.pinimg.com/736x/00/2d/08/002d0844606517a8c0641acd938e2609.jpg",
+      "max": 4
+    },
+    {
+      "id": 2,
+      "title": "Regular Fit Jersey top",
+      "price": "229.00",
+      "cat_prefix": "men",
+      "img": "https://i.pinimg.com/1200x/94/53/c0/9453c0095a310fb0e158fe2bdb378ba7.jpg",
+      "max": 4
+    },
+    {
+      "id": 3,
+      "title": "Cotton polo shirt",
+      "price": "200.00",
+      "cat_prefix": "men",
+      "img": "https://i.pinimg.com/1200x/47/9b/b1/479bb1cb47b3d9e832ed53a3831ae870.jpg",
+      "max": 3
+    },
+    {
+      "id": 4,
+      "title": "Cotton t-shirt",
+      "price": "100.00",
+      "cat_prefix": "women",
+      "img": "https://i.pinimg.com/1200x/e3/d8/2c/e3d82c9622dbc1eb08e5cffcec24612b.jpg",
+      "max": 2
+    },
+    {
+      "id": 5,
+      "title": "Sweatshirt shorts",
+      "price": "300.00",
+      "cat_prefix": "women",
+      "img": "https://i.pinimg.com/1200x/1c/41/7d/1c417d4240892dcf6c08d952a1888fa4.jpg",
+      "max": 3
+    },
+    {
+      "id": 6,
+      "title": "Velour top",
+      "price": "300.00",
+      "cat_prefix": "kids",
+      "img": "https://i.pinimg.com/1200x/aa/b2/6e/aab26ea923e33513dff89192441b9fff.jpg",
+      "max": 2
+    },
+    {
+      "id": 9,
+      "title": "Pile all-in-one suit with ears",
+      "price": "500.00",
+      "cat_prefix": "baby",
+      "img": "https://i.pinimg.com/1200x/71/36/46/7136462d24b0687b7c17429d7339ac2c.jpg",
+      "max": 2
+    },
+    {
+      "id": 17,
+      "title": "Regular Fit football shirt",
+      "price": "449.00",
+      "cat_prefix": "sport",
+      "img": "https://i.pinimg.com/1200x/33/39/5f/33395f847013f4f39f52a1cfd9668902.jpg",
+      "max": 2
+    }
+  ],
+  "wishlist": [
+    {
+      "userid": 1,
+      "id": 1
+    }
+  ],
+  "orders": [
+    {
+      "userId": 3,
+      "products": [
+        {
+          "img": "https://i.pinimg.com/1200x/94/53/c0/9453c0095a310fb0e158fe2bdb378ba7.jpg",
+          "title": "Regular Fit Jersey top",
+          "id": 2,
+          "price": "229.00",
+          "quantity": 1
+        },
+        {
+          "img": "https://i.pinimg.com/1200x/47/9b/b1/479bb1cb47b3d9e832ed53a3831ae870.jpg",
+          "title": "Cotton polo shirt",
+          "id": 3,
+          "price": "200.00",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 429,
+      "id": 1
+    }
+  ]
+}

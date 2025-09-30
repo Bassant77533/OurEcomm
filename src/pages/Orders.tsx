@@ -10,17 +10,17 @@ const Orders = () => {
 <>
       <Modal show={showModal} onHide={handleClose}>
         <Modal.Header closeButton>
-          <Modal.Title>Modal heading</Modal.Title>
+          <Modal.Title>Order Details</Modal.Title>
         </Modal.Header>
         <Modal.Body>
             {
                 orderInfo.map((el)=> <ProductInfo  key={el.id} title={el.title} img={el.img}
                 quantity={el.quantity} price={el.price}  direction="column"
-                 />)
+                />)
             }
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleClose}>
+          <Button variant="danger" onClick={handleClose}>
             Close
           </Button>
         </Modal.Footer>

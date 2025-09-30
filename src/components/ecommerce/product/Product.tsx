@@ -60,7 +60,7 @@ const Product = ( {title , price , img , id , max , quantity , isLiked ,isAuthen
         </Modal.Body>
 
         <Modal.Footer>
-          <Button variant="secondary">Close</Button>
+          <Button variant="danger" onClick={()=>setShowModal(false)}>Close</Button>
         </Modal.Footer>
       </Modal>
      <ProductInfo title={title} price={price} img={img}  direction="row">
@@ -73,7 +73,7 @@ const Product = ( {title , price , img , id , max , quantity , isLiked ,isAuthen
         (<Liked/>) ) }
       </div>
     
-      <h3>{remainingQuantity ? `you have ${remainingQuantity} items left ` :   `You have reached the limit `}</h3>
+      <h3>{remainingQuantity ? ` ${remainingQuantity} item(s) left ` :   `You have reached the limit `}</h3>
       <Button disabled = {disablebtn ||limit } onClick={()=> AddtocartHandler()} variant="info" style={{ width :"100%" ,color: "white" }}>
         <>  {disablebtn ? <><Spinner animation="border" size="sm" /> loading...</> : "Add to cart" } </> 
       </Button>

@@ -1,17 +1,17 @@
-import {Container} from "react-bootstrap";
 import styles from './styles.module.css'
 import { Header , Footer } from "../../components/common";
 import { Outlet } from "react-router-dom";
+import { Container } from 'react-bootstrap';
 const {container , wrapper } = styles  ; 
  const MainLayout = () => {
   return (
-    <Container className={container}>
+    <div className={container} style={{backgroundColor : "#ececec" , position : "relative"}}>
         <Header/>
-        <div className={wrapper}>
+        <Container className={wrapper}  >
           <Outlet/>
-        </div>
+        </Container>
         <Footer/>
-    </Container>
+    </div>
   )
 }
 export default MainLayout

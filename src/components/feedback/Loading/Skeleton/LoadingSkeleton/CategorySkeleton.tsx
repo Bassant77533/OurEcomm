@@ -6,17 +6,17 @@ const CategorySkeleton = () => {
     .fill(0)
     .map((_, idx) => (
       <Col key={idx} sx={3} className="d-flex justify-content-center mb-5 mt-2">
-        <ContentLoader 
-    speed={2}
-    width={180}
-    height={180}
-    viewBox="0 0 180 180"
-    backgroundColor="#f3f3f3"
-    foregroundColor="#fcfcfc"
+          <ContentLoader
+    width={450}
+    height={400}
+    viewBox="0 0 450 400"
+    backgroundColor="#f0f0f0"
+    foregroundColor="#dedede"
     
   >
-    <rect x="19" y="156" rx="3" ry="3" width="140" height="6" /> 
-    <circle cx="82" cy="81" r="58" />
+    <rect x="43" y="304" rx="4" ry="4" width="271" height="9" />
+    <rect x="44" y="323" rx="3" ry="3" width="119" height="6" />
+    <rect x="42" y="77" rx="10" ry="10" width="388" height="217" />
   </ContentLoader>
       </Col>
     ));

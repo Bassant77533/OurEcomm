@@ -26,17 +26,16 @@ type TProductInfoProps = {
           <h2> {title} </h2>
           <h3>{price} EGP</h3>
             {children}
-             {
+            {
           quantity && (
-         <div>
-           <h3> Quantity : {quantity}</h3>
+        <div>
+          <h3> Quantity : {quantity}</h3>
           <h3> Total Price : {quantity * price}</h3>
-         </div>
+        </div>
         )
         
         }
-         </div>
-       
+        </div>
     </div>
   )
 }

@@ -18,5 +18,5 @@ export default defineConfig({
       "@services": path.resolve(__dirname, "src/services"),
     },
   },
-  plugins: [react(), svgr()],
+  plugins: [react(), svgr() ],
 })

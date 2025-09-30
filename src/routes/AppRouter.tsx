@@ -18,71 +18,82 @@ import PageSuspense from '../components/feedback/PageSuspense';
 import ProtectedRoute from '../Auth/ProtectedRoute';
 
 
- const router = createBrowserRouter([{
-      element: <PageSuspense><MainLayout/></PageSuspense>,
-      path:"/",
-      errorElement : <Error/>,
-      children:[
-        {
-            index:true,
-            element: <PageSuspense><Home/></PageSuspense>
-        },
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <PageSuspense><MainLayout /></PageSuspense>,
+    errorElement: <Error />,
+    children: [
       {
-          path:"cart",
-          element:<PageSuspense><Cart/></PageSuspense>
-        },{
-          path : "wishlist" , 
-          element : <ProtectedRoute><PageSuspense ><Wishlist/></PageSuspense></ProtectedRoute>
-        }
-        ,
-        {
-          path:"categories",
-          element:<PageSuspense ><Categories/></PageSuspense>
-        },{
-          path:"about-us",
-          element:<PageSuspense ><AboutUs/></PageSuspense>
-          
-        }
-        ,{
-          path:"login",
-          element:<PageSuspense ><Login/></PageSuspense>
-          
-        }
-        ,{
-          path:"register",
-          element:<PageSuspense ><Register/></PageSuspense>
-          
-        }
-        ,{
-          path:"categories/products/:prefix",
-          element:<PageSuspense ><Products/></PageSuspense>,
-          loader : ({params})=>{
-            if( typeof params.prefix !== "string" || 
-                !/^[a-z]+$/i.test(params.prefix) ){
-                    throw new Response ("Bad Request " , {
-                        status : 400 , 
-                        statusText : "category not found "
-                    });
-                }
-            return true
-             
+        index: true,
+        element: <PageSuspense><Home /></PageSuspense>
+      },
+      {
+        path: "cart",
+        element: <PageSuspense><Cart /></PageSuspense>
+      },
+      {
+        path: "wishlist",
+        element: (
+          <ProtectedRoute>
+            <PageSuspense><Wishlist /></PageSuspense>
+          </ProtectedRoute>
+        )
+      },
+      {
+        path: "categories",
+        element: <PageSuspense><Categories /></PageSuspense>
+      },
+      {
+        path: "about-us",
+        element: <PageSuspense><AboutUs /></PageSuspense>
+      },
+      {
+        path: "categories/products/:prefix",
+        element: <PageSuspense><Products /></PageSuspense>,
+        loader: ({ params }) => {
+          if (
+            typeof params.prefix !== "string" ||
+            !/^[a-z]+$/i.test(params.prefix)
+          ) {
+            throw new Response("Bad Request", {
+              status: 400,
+              statusText: "Category not found",
+            });
           }
-        },{
-          element :  <ProtectedRoute><PageSuspense><ProfileLayout/> </PageSuspense></ProtectedRoute>, 
-          path : "/profile" ,
-          children : [
-            {
-              index : true , 
-              element  : <PageSuspense><Account/></PageSuspense>
-            } , {
-
-              path : "/profile/orders"  , 
-              element : <PageSuspense><Orders/></PageSuspense> 
-            }
-          ]
+          return true;
         }
+      },
+      {
+        path: "profile",
+        element: (
+          <ProtectedRoute>
+            <PageSuspense><ProfileLayout /></PageSuspense>
+          </ProtectedRoute>
+        ),
+        children: [
+          {
+            index: true,
+            element: <PageSuspense><Account /></PageSuspense>
+          },
+          {
+            path: "orders",
+            element: <PageSuspense><Orders /></PageSuspense>
+          }
+        ]
+      }
     ]
-}])
+  },
+  {
+    path: "/login",
+    element: <PageSuspense><Login /></PageSuspense>
+  },
+  {
+    path: "/register",
+    element: <PageSuspense><Register /></PageSuspense>
+  }
+]);
+
 export const AppRouter = () => {
   return (
      <RouterProvider router={router}/>

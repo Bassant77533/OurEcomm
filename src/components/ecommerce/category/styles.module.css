@@ -1,26 +1,67 @@
-
-.categoryImg {
-  width: 180px;
-  height: 180px;
-  overflow: hidden;
-  border-radius: 50%;
-  background-color: #f2f2f2;
-}
-.categoryImg img {
-  width: 100%;
-}
-
-.categoryTitle {
-  text-align: center;
-  font-size: 14px;
-  margin-top: 10px;
-}
-
+/* Reset link */
 a {
   text-decoration: none;
-  color: black;
+  color: inherit;
 }
 
-a:hover {
-  text-decoration: underline;
+/* Card container */
+.categorycard {
+  position: relative;
+  cursor: pointer;
+  border-radius: 1rem; /* softer rounded corners */
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  background: #fff;
+  margin-bottom: 20px;
+}
+
+.categorycard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* Image */
+.categoryimage {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.categorycard:hover .categoryimage {
+  transform: scale(1.08);
+}
+
+/* Gradient overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.05));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.categorycard:hover .overlay {
+  opacity: 1;
+}
+
+/* Title */
+.categorytitle {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  font-size: 3rem;
+  font-weight: 600;
+  color: #fff;
+  opacity: 0;
+  text-align: center;
+  letter-spacing: 0.5px;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.categorycard:hover .categorytitle {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }

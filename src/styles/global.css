@@ -8,3 +8,27 @@
 .Notfound p{
     font-size: 50px;
 }
+
+.nav-link:hover,
+.btn-link:hover {
+  text-decoration: none !important;
+  color : #0dcaf0 ; 
+}
+.blue-bg{
+    background-color: #0dcaf0;
+}
+.list-group-item.active{
+  background-color: #0dcaf0;
+  color: white;
+  border-color: #0dcaf0;
+}
+.dropdown-item.active {
+  background-color: #0dcaf0; 
+  color: white;
+  border-color: #0dcaf0;
+}
+.dropdown-item:hover:not(.active) {
+  background-color:  white; 
+  color: black;
+  border-color: #0dcaf0;
+}

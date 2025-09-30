@@ -48,7 +48,7 @@ const CartSubTotal = ({products , isAuthenticated} :CartSubTotalporps ) => {
     
       <Modal show={showModal} onHide={handleClose}>
         <Modal.Header closeButton>
-          <Modal.Title>Check Out</Modal.Title>
+          <Modal.Title >Check Out</Modal.Title>
         </Modal.Header>
         <Modal.Body>Are You Sure You Want To Place The Order !
 
@@ -57,10 +57,10 @@ const CartSubTotal = ({products , isAuthenticated} :CartSubTotalporps ) => {
         {error && loading == "false" ? <p style={{color : "red"}}>{error}</p> : ""}
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleClose}>
+          <Button variant="danger" color="white" onClick={handleClose}>
             Close
           </Button>
-          <Button variant="primary" onClick={handleSubmit}>
+          <Button variant="info"  className="text-white" onClick={handleSubmit}>
            {
             loading === "pending" ? <Spinner size="sm" animation="border" >Loading ... </Spinner> : " Check Out"
            } 
@@ -70,13 +70,13 @@ const CartSubTotal = ({products , isAuthenticated} :CartSubTotalporps ) => {
 
       
     <div className="d-flex justify-content-between py-4">
-      <div> Subtotal : </div>
-      <div> {totalPrice} EGP
+      <div className="fs-4"> Subtotal : </div>
+      <div className="fs-4"> {totalPrice} EGP
       </div>
     </div>
       {
         isAuthenticated &&
-        <Button variant="info" style={{color : "white"}} onClick={handleClose}>Place Order</Button>
+        <Button variant="info" style={{color : "white"}} className="fs-6 my-4 py-3 px-5 mx-auto  d-block " onClick={handleClose}>Place Order</Button>
       }
       </>
   )

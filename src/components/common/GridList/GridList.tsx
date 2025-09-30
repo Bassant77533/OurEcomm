@@ -13,12 +13,12 @@ type hasId = {id?:number };
 export const GridList = <T extends hasId>(  {record , renderfn , emptymessage } : TGridListProps<T>) => {
 const listData =  record.length > 0  ? 
     record.map((el) => 
-    <Col key={el.id} xs={6} md={3} className="d-flex justify-content-center mb-5 mt-2">
+    <Col key={el.id} xs={2} md={4} className="d-flex justify-content-center py-5  ">
         {renderfn(el)}
     </Col>
   ):<LottiHandler type="empty" message={emptymessage}/>
 
 return (
-    <Row > {listData} </Row>
+    <Row  className=" justify-content-center"> {listData} </Row>
 )
 }

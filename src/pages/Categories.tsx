@@ -9,7 +9,7 @@ import useCategories from "../hooks/useCategories"
 const Categories = () => {
   const {error,loading , record } = useCategories();
   return (
-    <Container>
+    <Container className="">
       <Heading title={"Categories"}/>
       <Loading loading={loading} error={error} type="category">
         <GridList record={record}  emptymessage="there are no categories" renderfn={(el)=><Category {...el} /> }>

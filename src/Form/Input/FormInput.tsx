@@ -25,15 +25,22 @@ const FormInput = <TFieldValue extends FieldValues >({ disable, formtext, succes
       }
     }
   return (
-   
+    
     <Form.Group className="mb-3" >
-                <Form.Label>{label} </Form.Label>
                 <Form.Control isInvalid={!!error} 
                 isValid ={!!success}
-                type={type} placeholder="Enter Your First name "  
+                type={type} placeholder={`enter  ${label}`}  
                 {...register(name)}
                 onBlur={onBlurHandler}
                 disabled  = {disable}
+                   style={{
+                border: 'none',
+                 borderRadius: "10px",
+                boxShadow: 'none',
+                outline: 'none',
+                backgroundColor: "#ffffffd1" , 
+                padding : "15px"
+              }}
                 />
                 <Form.Text>{formtext ?  formtext : ""}</Form.Text>
                 <Form.Control.Feedback type="valid"> {success}</Form.Control.Feedback>

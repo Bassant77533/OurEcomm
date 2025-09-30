@@ -10,7 +10,7 @@
 }
 
 .product-column h3 {
-  font-size: 13px;
+  font-size: 18px;
 }
 
 .productImg-column img {
@@ -28,15 +28,14 @@
 
 /* row dir */
 .product-row {
-  width: 130px;
+  
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   position: relative;
 }
 
 .product-row h2 {
-  font-size: 14px;
+  font-size: 18px;
   margin-top: 9px;
   margin-bottom: 12px;
   width: 100%;
@@ -46,13 +45,16 @@
 }
 
 .product-row h3 {
-  font-size: 13px;
+  font-size: 14px;
+  color : gray
 }
 
 .productImg-row {
-  height: 180px;
+  height: 300px;
   background-color: #f2f2f2;
   display: block;
+  border-radius: 5%;
+  overflow: hidden;
 }
 
 .productImg-row img {

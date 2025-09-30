@@ -1,9 +1,9 @@
 import { Col, ListGroup, Row } from "react-bootstrap"
 import { NavLink, Outlet } from "react-router-dom"
-
+import  "../ProfileLayout/styles.module.css"
 const ProfileLayout = () => {
   return (
-    <Row>
+    <Row className="  ">
         <Col md={3}>
             <ListGroup as="ul">
             <ListGroup.Item as= {NavLink}   to={"/profile"} end >
